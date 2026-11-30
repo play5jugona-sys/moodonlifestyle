@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MOOD ON LIFESTYLE · Entrenamiento personal en A Coruña. Reserva tu sesión.">
+<title>MOOD ON LIFESTYLE · Entrenamiento personal en A Coruña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0b0b;
+    --graphite:#151515;
+    --steel:#222;
+    --stone:#b9b3a8;
+    --sand:#e9e5dc;
+    --white:#f7f6f2;
+    --radius:4px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{background:var(--black);color:var(--white);font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  section{padding:clamp(72px,10vw,140px) 0;position:relative}
+  .eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);margin-bottom:1.2rem}
+  .title{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:1.4rem}
+  .lead{color:var(--stone);max-width:58ch;font-size:1.05rem}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;font-weight:500;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--white);border-radius:var(--radius);transition:all .4s var(--ease);cursor:pointer;background:transparent;color:var(--white)}
+  .btn:hover{background:var(--white);color:var(--black)}
+  .btn--solid{background:var(--white);color:var(--black)}
+  .btn--solid:hover{background:transparent;color:var(--white)}
+
+  /* Photo placeholders: sustituir por <img> con tus fotos */
+  .photo{position:relative;overflow:hidden;border-radius:var(--radius);background:linear-gradient(135deg,#2a2a2a,#0e0e0e);isolation:isolate}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 60%);z-index:-1}
+  .photo span{position:absolute;left:1.2rem;bottom:1rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto;z-index:50;padding:1.2rem 0;transition:background .4s,padding .4s}
+  .nav.scrolled{background:rgba(11,11,11,.92);backdrop-filter:blur(10px);padding:.8rem 0;border-bottom:1px solid #222}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-family:Anton,sans-serif;font-size:1.3rem;letter-spacing:.08em}
+  .logo b{font-weight:400;color:var(--stone)}
+  .menu{display:flex;gap:2rem;list-style:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+  .menu a{opacity:.8;transition:opacity .3s}
+  .menu a:hover{opacity:1}
+  .burger{display:none;background:none;border:0;color:var(--white);width:32px;height:24px;cursor:pointer;position:relative}
+  .burger span{position:absolute;left:0;width:100%;height:1px;background:var(--white);transition:.3s}
+  .burger span:nth-child(1){top:4px}.burger span:nth-child(2){top:12px}.burger span:nth-child(3){top:20px}
+  @media (max-width:860px){
+    .burger{display:block}
+    .menu{position:fixed;inset:0;background:var(--black);flex-direction:column;justify-content:center;align-items:center;gap:2.2rem;font-size:1rem;transform:translateY(-100%);transition:transform .5s var(--ease)}
+    .menu.open{transform:none}
+  }
+
+  /* HERO */
+  .hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;background:radial-gradient(ellipse at 75% 30%,#2b2b2b 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,#1a1a1a 0%,transparent 50%),var(--black)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 120px);pointer-events:none}
+  .hero h1{font-size:clamp(3.4rem,13vw,10.5rem);line-height:.88;margin-bottom:1.6rem}
+  .hero h1 .outline{color:transparent;-webkit-text-stroke:1px var(--white)}
+  .slogan{font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--sand);letter-spacing:.04em;margin-bottom:2.6rem;max-width:34ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+  .hero-meta{position:absolute;bottom:2.2rem;left:0;right:0;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+  @media (max-width:600px){.hero-meta{display:none}}
+
+  /* SERVICIOS */
+  .services{background:var(--graphite)}
+  .grid-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:#2a2a2a;margin-top:3.5rem;border:1px solid #2a2a2a}
+  .card{background:var(--graphite);padding:2.4rem 2rem;transition:background .5s var(--ease);position:relative;overflow:hidden}
+  .card:hover{background:#1d1d1d}
+  .card .num{font-family:Anton,sans-serif;font-size:3.4rem;color:#2c2c2c;line-height:1;margin-bottom:1rem;transition:color .5s}
+  .card:hover .num{color:var(--white)}
+  .card h3{font-size:1.5rem;margin-bottom:.8rem}
+  .card p{color:var(--stone);font-size:.95rem}
+  .card .tag{display:inline-block;margin-top:1.2rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);border-bottom:1px solid #444;padding-bottom:2px}
+
+  /* NUTRICIÓN */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+  .split .photo{aspect-ratio:4/5}
+  .checks{list-style:none;margin:2rem 0 2.4rem;display:grid;gap:.9rem}
+  .checks li{padding-left:2rem;position:relative;color:var(--sand)}
+  .checks li::before{content:"";position:absolute;left:0;top:.7em;width:14px;height:1px;background:var(--white)}
+  @media (max-width:860px){.split{grid-template-columns:1fr}.split .photo{aspect-ratio:4/3}}
+
+  /* ENTRENADOR */
+  .coach .photo{aspect-ratio:3/4;max-width:460px}
+  .coach-stats{display:flex;gap:2.5rem;margin:2.2rem 0 2.6rem;flex-wrap:wrap}
+  .coach-stats strong{display:block;font-family:Anton,sans-serif;font-size:2.4rem;font-weight:400;line-height:1}
+  .coach-stats span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+  .quote{border-left:1px solid var(--white);padding-left:1.4rem;margin-top:2rem;font-style:italic;color:var(--sand)}
+
+  /* HORARIOS / UBICACIÓN */
+  .info{background:var(--graphite)}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem)}
+  table{width:100%;border-collapse:collapse;margin-top:1.4rem}
+  td{padding:1rem 0;border-bottom:1px solid #2a2a2a;font-size:.95rem}
+  td:last-child{text-align:right;color:var(--sand)}
+  .addr{margin-top:1.4rem;color:var(--sand)}
+  .addr p+p{color:var(--stone);margin-top:.4rem}
+  .map{margin-top:1.6rem;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem;aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#1a1a1a 0 2px,#141414 2px 14px),#141414;border:1px solid #2a2a2a;border-radius:var(--radius)}
+  @media (max-width:860px){.info-grid{grid-template-columns:1fr}}
+
+  /* RESERVA */
+  .reserve{text-align:center;background:radial-gradient(ellipse at center,#1e1e1e 0%,var(--black) 70%)}
+  .reserve .title{max-width:14ch;margin-inline:auto}
+  .reserve .lead{margin:0 auto 2.6rem}
+  .contact-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:3rem;font-size:.9rem;color:var(--stone)}
+  .contact-row a{border-bottom:1px solid #333;padding-bottom:2px;transition:border-color .3s}
+  .contact-row a:hover{border-color:var(--white);color:var(--white)}
+
+  /* FOOTER */
+  footer{padding:2.5rem 0;border-top:1px solid #1f1f1f;font-size:.8rem;color:var(--stone)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+  .ig{display:inline-flex;align-items:center;gap:.5rem;transition:color .3s}
+  .ig:hover{color:var(--white)}
+  .ig svg{width:18px;height:18px;fill:currentColor}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  .hero .anim{animation:rise 1s var(--ease) both}
+  .hero .anim:nth-child(2){animation-delay:.15s}.hero .anim:nth-child(3){animation-delay:.3s}.hero .anim:nth-child(4){animation-delay:.45s}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo">MOOD<b> ON LIFESTYLE</b></a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nutricion">Nutrición</a></li>
+      <li><a href="#entrenador">Entrenador</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="#reservas">Reservar</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <span class="eyebrow anim">A Coruña · Entrenamiento personal</span>
+      <h1 class="anim">Mood<br><span class="outline">On</span><br>Lifestyle</h1>
+      <p class="slogan anim">Entrena con intención. Vive con energía. Cada sesión, diseñada para ti.</p>
+      <div class="hero-actions anim">
+        <a href="#reservas" class="btn btn--solid">Reserva tu sesión</a>
+        <a href="#servicios" class="btn">Descubre los servicios</a>
+      </div>
+    </div>
+    <div class="hero-meta"><span>Personal · Pareja · Grupos reducidos</span><span>Fitboxing · Sesiones exprés 30′</span></div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Servicios</span>
+        <h2 class="title">Elige tu ritmo</h2>
+        <p class="lead">Desde el entrenamiento más personalizado hasta una sesión exprés que encaja en cualquier día.</p>
+      </div>
+      <div class="grid-services">
+        <article class="card reveal">
+          <div class="num">01</div>
+          <h3>Entrenamiento personal</h3>
+          <p>Atención exclusiva, plan diseñado a tu medida y seguimiento constante de cada progreso.</p>
+          <span class="tag">Individual</span>
+        </article>
+        <article class="card reveal">
+          <div class="num">02</div>
+          <h3>Entrenamiento en pareja</h3>
+          <p>Compartid objetivos y motivación. Una sesión a dos, con la misma intensidad y dedicación.</p>
+          <span class="tag">Dúo</span>
+        </article>
+        <article class="card reveal">
+          <div class="num">03</div>
+          <h3>Funcional en grupos reducidos</h3>
+          <p>Grupos pequeños para trabajar fuerza, movilidad y resistencia con corrección constante.</p>
+          <span class="tag">Grupo reducido</span>
+        </article>
+        <article class="card reveal">
+          <div class="num">04</div>
+          <h3>Fitboxing</h3>
+          <p>Técnica de boxeo, cardio de alta intensidad y energía al máximo en cada round.</p>
+          <span class="tag">Intensidad</span>
+        </article>
+        <article class="card reveal">
+          <div class="num">05</div>
+          <h3>Sesiones exprés 30′</h3>
+          <p>Treinta minutos de trabajo eficiente para entrenar aunque tu agenda vaya justa.</p>
+          <span class="tag">Express</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRICIÓN -->
+  <section id="nutricion">
+    <div class="wrap split">
+      <div class="photo reveal"><span>Nutrición · Plan personalizado</span></div>
+      <div class="reveal">
+        <span class="eyebrow">Nutrición</span>
+        <h2 class="title">Entrenar y comer, en la misma dirección</h2>
+        <p class="lead">Ningún entrenamiento rinde sin una alimentación que lo acompañe. Diseñamos pautas realistas, sostenibles y adaptadas a tu vida.</p>
+        <ul class="checks">
+          <li>Plan nutricional personalizado según tus objetivos</li>
+          <li>Seguimiento y ajustes periódicos</li>
+          <li>Hábitos sencillos que se mantienen en el tiempo</li>
+        </ul>
+        <a href="#reservas" class="btn">Consulta nutrición</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRENADOR -->
+  <section class="coach info" id="entrenador">
+    <div class="wrap split">
+      <div class="photo reveal"><span>Adrián López · Entrenador</span></div>
+      <div class="reveal">
+        <span class="eyebrow">Tu entrenador</span>
+        <h2 class="title">Adrián López</h2>
+        <p class="lead">Entrenador personal y fundador de MOOD ON LIFESTYLE. Su método combina exigencia técnica, cercanía y una visión clara de lo que cada persona necesita para avanzar.</p>
+        <div class="coach-stats">
+          <div><strong>+10</strong><span>Años de experiencia</span></div>
+          <div><strong>100%</strong><span>Sesiones personalizadas</span></div>
+        </div>
+        <p class="quote">“Mi trabajo no es que entrenes más, sino que entrenes mejor y sigas haciéndolo.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIOS Y UBICACIÓN -->
+  <section id="horarios">
+    <div class="wrap info-grid">
+      <div class="reveal">
+        <span class="eyebrow">Horarios</span>
+        <h2 class="title">Cuándo entrenamos</h2>
+        <table>
+          <tr><td>Lunes – Viernes</td><td>07:00 – 21:30</td></tr>
+          <tr><td>Sábado</td><td>09:00 – 13:00</td></tr>
+          <tr><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+        <p class="lead" style="margin-top:1.4rem;font-size:.9rem">Sesiones con cita previa. Consulta disponibilidad en la reserva.</p>
+      </div>
+      <div class="reveal" id="ubicacion">
+        <span class="eyebrow">Ubicación</span>
+        <h2 class="title">Dónde estamos</h2>
+        <div class="addr">
+          <p>Calle de ejemplo, 00</p>
+          <p>15000 A Coruña, Galicia</p>
+        </div>
+        <div class="map">
+          <a href="https://www.google.com/maps/search/?api=1&query=MOOD+ON+LIFESTYLE+A+Coruña" target="_blank" rel="noopener" class="btn" style="align-self:flex-start">Abrir en Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section class="reserve" id="reservas">
+    <div class="wrap reveal">
+      <span class="eyebrow">Reservas</span>
+      <h2 class="title">Tu próxima sesión empieza aquí</h2>
+      <p class="lead">Escríbenos, llámanos o reserva directamente. Te responderemos en menos de 24 horas.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20una%20sesi%C3%B3n" target="_blank" rel="noopener" class="btn btn--solid">Reservar por WhatsApp</a>
+        <a href="mailto:hola@moodonlifestyle.es" class="btn">Enviar email</a>
+      </div>
+      <div class="contact-row">
+        <a href="tel:+34600000000">+34 600 000 000</a>
+        <a href="mailto:hola@moodonlifestyle.es">hola@moodonlifestyle.es</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MOOD ON LIFESTYLE · A Coruña</span>
+    <a href="https://www.instagram.com/moodonlifestyle" target="_blank" rel="noopener" class="ig" aria-label="Instagram de MOOD ON LIFESTYLE">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+      @moodonlifestyle
+    </a>
+  </div>
+</footer>
+
+<script>
+  // Menú móvil
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Nav al hacer scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Revelado suave al entrar en pantalla
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
